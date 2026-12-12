@@ -1,0 +1,12 @@
+{
+  "mascotTitle": { "zh": "吉祥物", "en": "Mascot" },
+  "mascotDesc": { "zh": "站在输入框上沿的像素小伙伴。", "en": "The pixel companion on the input area's top edge." },
+  "mascotFollowingTheme": { "zh": "跟随主题显示", "en": "Following theme" },
+  "mascotFollowTheme": { "zh": "恢复跟随主题", "en": "Follow theme again" },
+  "mascotCrab": { "zh": "Rat", "en": "Rat" },
+  "mascotScopeTitle": { "zh": "出现位置", "en": "Where it appears" },
+  "mascotScopeHome": { "zh": "首页", "en": "Home" },
+  "mascotScopeAll": { "zh": "首页与对话", "en": "Home and conversation" },
+  "mascotBalanceLabel": { "zh": "余额", "en": "Balance" },
+  "mascotSessionLabel": { "zh": "会话", "en": "Session" }
+}

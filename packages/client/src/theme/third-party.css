@@ -1,0 +1,99 @@
+/* The agy-link bridge replaces the host run_code tool card with its own keyed
+   toolview; its non-mirror fallback ships an unstyled header (two bare spans,
+   not even a gap) and a bare pre. Give the header the tool-row rhythm, the
+   tool name the skin's technical-meta mono voice (overriding the editorial
+   serif the host's title rule lends it), the variant label a real
+   pill, and the code preview card padding. */
+body[data-dsh-claude-style] .agy-tv-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+}
+body[data-dsh-claude-style] .agy-tv-title {
+  font-family: var(--dsh-claude-font-code);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0;
+  line-height: 24px;
+  color: var(--dsw-alias-label-secondary);
+}
+body[data-dsh-claude-style] .agy-tv-badge {
+  font-family: var(--dsh-claude-font-code);
+  font-size: 11px;
+  line-height: 16px;
+  padding: 0 6px;
+  border-radius: 9999px;
+  background: var(--dsw-alias-interactive-bg-hover);
+  color: var(--dsw-alias-label-tertiary);
+}
+body[data-dsh-claude-style] .agy-tv-pre {
+  padding: 10px 12px;
+  overflow-x: auto;
+}
+
+/* The fee window (`dialog.cm-stat-dialog`) and the step fee popup
+   (`dialog.cm-fee-dialog`) state their size in viewport units, and
+   theme/chrome.css caps both with the page's own size, the length a scaled page
+   needs there. A card that cap narrows is narrower than the rows inside it, so
+   the dialog bodies keep their own sideways scroll and the columns beyond the
+   edge stay reachable. */
+body[data-dsh-claude-style] :is(dialog.cm-stat-dialog, dialog.cm-fee-dialog) :is(.cm-stat-dialog-body, .cm-fee-dialog-body) {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+/* The background fill's opacity paints the skin's own canvas, so it has
+   something to show only while a wallpaper plugin holds a layer behind the
+   shell. The wallpaper plugin marks the body with `data-we-wallpaper` while one
+   shows (theme/wallpaper.css); without that mark the control changes nothing a
+   reader can see, so the settings row stands down. The mark belongs
+   to another plugin, so it stays out of the host contract table (D3). */
+body[data-dsh-claude-style]:not([data-we-wallpaper]) [data-dsh-claude-settings-row="backgroundOpacity"] {
+  display: none;
+}
+
+/* The rewrite button leans toward the model label with
+   transform: translateX(var(--dsh-pe-seat-nudge, 7px)), a visual nudge tuned for
+   the host's 8–12px toolbar gap: it stays inside that gap and never touches the
+   neighbour. The skin keeps no column gap in the controls box (inline-bar.css),
+   so the same 7px paints the icon into the model seat. The plugin
+   exposes the variable for a theme to override; neutralize it where the skin
+   keeps no column gap, and let the seat's own 4px leading inset (responsive.css)
+   carry the spacing. The variable belongs to another plugin, so it stays out of
+   the host contract table (D3). */
+body[data-dsh-claude-style] [data-dsh-claude-part~="composer-controls"] {
+  --dsh-pe-seat-nudge: 0;
+}
+
+/* The enhancer's margin-right:-12px closes its distance from a following voice
+   button under the host's toolbar gap. The skin removes that gap (inline-bar.css),
+   so an enhancer ending the right slot instead leans 12px into the model seat,
+   whose 4px leading inset cannot cover it (issue #509). Clear the literal margin
+   only for that final control; an enhancer followed by a voice button keeps the
+   plugin's own tightening. The class belongs to another plugin, so it stays out
+   of the host contract table (D3). */
+body[data-dsh-claude-style] [data-slot="conversation.input.right"] > .dsh-enh-btn:last-child,
+body[data-dsh-claude-style] [data-slot="conversation.input.right"] > [data-slot-item]:last-child > .dsh-enh-btn:last-child {
+  margin-right: 0;
+}
+
+/* WorkBuddyModelLabel renders an inline-flex row inside the host's block
+   triggerLabel and modelName boxes without a width ceiling of its own, so a
+   narrow trigger or menu row clips the trailing promotion pill and load icon
+   instead of ellipsizing the model name. Cap the flex row at its container and
+   let the leading name span absorb the ellipsis while the rate, promotion pill
+   and load glyph keep their full boxes. The classes belong to another plugin,
+   so they stay out of the host contract table (D3). */
+body[data-dsh-claude-style] .dsm-workbuddy-model-label {
+  max-width: 100%;
+  min-width: 0;
+}
+body[data-dsh-claude-style] .dsm-workbuddy-model-label > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body[data-dsh-claude-style] .dsm-workbuddy-model-label > .dsm-workbuddy-model-label-rate {
+  flex: none;
+}

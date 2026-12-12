@@ -1,0 +1,219 @@
+/* The conversation header's title row in the Windows desktop caption row
+
+   The pass stamps each piece it lifted and writes one number per side; a side
+   it left in the row carries no stamp, these rules miss it, and the header the
+   host draws is the fallback — nothing has to be restored. The caption row is
+   the shell's own drag region, so every piece placed in it declares itself
+   no-drag: a control that cannot be pressed is not a control. */
+
+/* The skin's own control for the right panel, drawn in the header's own row: the
+   host's copy cannot leave the panel, whose chrome strip hangs from a
+   transformed, clipped subtree, so this button stands in the header instead and
+   presses that one (D43). */
+body[data-dsh-claude-style] .dsh-claude-rightbar-close {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  /* The caption row's controls share one plate (the rules below). */
+  border-radius: 8px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary, #70686a);
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+/* The host's open state is published before the caption pass reads the controls (D40). */
+body[data-dsh-claude-style] [data-dsh-header-rightbar-open] .dsh-claude-rightbar-close {
+  display: inline-flex;
+}
+
+/* The proxy joins the utilities' 6px gap. Bring its reserve up to the 8px gap
+   the caption pass allots between the utilities and the corner (D9). */
+body[data-dsh-claude-style] [data-dsh-header-band~="actions"] .dsh-claude-rightbar-close {
+  margin-inline-start: 2px;
+}
+
+body[data-dsh-claude-style] .dsh-claude-rightbar-close:hover,
+body[data-dsh-claude-style] .dsh-claude-rightbar-close:focus-visible {
+  color: var(--dsw-alias-label-primary, #161616);
+  background: var(--dsh-claude-hover-bg, rgba(0, 0, 0, 0.08));
+}
+
+/* The pieces the caption row holds — the session title, the more-actions
+   trigger beside it, and the cluster the host keeps beside the title (the
+   preset picker and the chips the session mounts there) — take one place each.
+   The pass stamps a piece it lifted and writes its numbers on it; a piece left
+   in the row carries no stamp, so these rules miss it and the row keeps the
+   height it takes there. The trigger's menu anchors from its own box, so the
+   panel opens at the name; the utilities cluster closes the gap it leaves. */
+body[data-dsh-claude-style] [data-dsh-header-band~="title"] [data-dsh-header-title],
+body[data-dsh-claude-style] [data-dsh-header-band~="title"] [data-dsh-header-more],
+body[data-dsh-claude-style] [data-dsh-header-band~="title"] [data-dsh-header-trail] {
+  position: fixed;
+  /* The pass centres each box on the measured caption row's middle. */
+  top: var(--dsh-header-band-title-top, calc(var(--dsh-windows-titlebar-height, 40px) / 2));
+  left: var(--dsh-header-band-left);
+  /* The host's crumb ellipsizes inside the width left by the controls.
+     The cluster keeps its intrinsic width so the pass can measure its need
+     before deciding whether it fits beside the title (D40). */
+  max-width: var(--dsh-header-band-max, none);
+  margin: 0;
+  transform: translateY(-50%);
+  z-index: var(--dsh-claude-layer-chrome);
+  -webkit-app-region: no-drag;
+}
+
+/* The host's title cluster carries its truncation fade as a mask clipped to
+   the cluster's own box. A fixed box lifted out of the cluster is clipped with
+   it, and the lifted title stands in the caption row, outside that box: the
+   mask would erase it whole. The fade belongs to the cluster's own overflowing
+   text, which the lifted title no longer is; what the row still holds keeps
+   the host's clip and loses only the fade. */
+body[data-dsh-claude-style] [data-dsh-header-band~="title"] [data-dsh-claude-part~="title-cluster"] {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* The row the title left: what it still holds — the background-task chips,
+   whatever the host mounts there — rides up to sit just under the title instead
+   of on the line the title used to take. It is offset, not re-laid, so the fixed
+   pieces keep no containing block of their own. The pass writes the rise it
+   measured, so the host's inset is not assumed, and the row declares itself
+   no-drag: its top now lies inside the shell's drag strip. */
+body[data-dsh-claude-style] [data-dsh-header-band~="title"] [data-dsh-header-row] {
+  position: relative;
+  top: var(--dsh-header-band-row-lift, 0px);
+  /* The host sizes this row for the title. With the title gone the controls it
+     still holds are shorter, and the header closes to them rather than to the
+     height the title took. */
+  height: auto;
+  min-height: 0;
+  -webkit-app-region: no-drag;
+}
+/* The header closes around that row: the height it kept was the title's, and
+   the title now stands in the caption row. The measured top inset overrides the
+   host's inline value and the bottom one is dropped.
+   The air the host keeps under its row is dropped with it: with nothing left in
+   the row the divider belongs at the caption row's own edge. */
+body[data-dsh-claude-style] [data-dsh-header-band~="title"] {
+  padding-top: var(--dsh-header-band-top, 10px) !important;
+  padding-bottom: 0 !important;
+  grid-template-rows: auto;
+}
+/* The host's own minimum height holds room for the title row the band has
+   emptied, and the grid's auto rows hand that room to the tab row, where the
+   strip stands at the top and the divider ends up below it. The title's row is
+   the skin's now, so the header closes to what it still holds. */
+body[data-dsh-claude-style] [data-dsh-header-band~="title"] {
+  min-height: 0;
+}
+/* The host hides a chip's label through a container query on the row's own
+   width, which protects the title when the two share it. In the caption row the
+   title takes no width, so the row has room and the control would only be
+   missing; the label stays. */
+body[data-dsh-claude-style] [data-dsh-header-band~="title"] [data-dsh-header-row] [data-dsh-claude-part~="header-label"] {
+  display: flex;
+}
+
+/* The clusters' own air: a plate's neighbours stand one step apart, and the
+   break before the panel switches is drawn on the first of them. */
+body[data-dsh-claude-style] [data-dsh-claude-part~="header-utilities"],
+body[data-dsh-claude-style] [data-dsh-claude-part~="header-corner"] {
+  gap: 6px;
+}
+
+/* The header's controls read as one row of plates, in the caption row and in
+   the header's own row alike.
+
+   The host draws three of them its own way — the open-with split outlined at
+   24px around a coloured app icon, the bottom-panel switch round, the corner
+   switch with a glyph size of its own — and the skin's details control and its
+   proxy for the right panel took a radius of their own. Here they share one
+   box, one glyph size and one plate under the pointer, and the row divides into
+   three actions and the panel switches. */
+
+/* The open-with split is the row's quiet lead: no outline, one plate for the
+   whole box under the pointer, and the app's own colour throughout. */
+body[data-dsh-claude-style] [data-dsh-claude-part~="header-utilities"] [data-open-target] {
+  box-sizing: border-box;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+}
+body[data-dsh-claude-style] [data-dsh-claude-part~="header-utilities"] [data-open-target] > button {
+  height: 28px;
+  background: transparent;
+}
+body[data-dsh-claude-style] [data-dsh-claude-part~="header-utilities"] [data-open-target] > button + button {
+  border-left: 0;
+}
+body[data-dsh-claude-style] [data-dsh-claude-part~="header-utilities"] [data-open-target]:hover,
+body[data-dsh-claude-style] [data-dsh-claude-part~="header-utilities"] [data-open-target]:focus-within {
+  background: var(--dsh-claude-hover-bg, rgba(0, 0, 0, 0.08));
+}
+
+/* The bottom-panel contribution owns its action and pressed state. Its explicit
+   marker keeps the divider off other controls in the utilities slot (D43). */
+body[data-dsh-claude-style] [data-dsh-claude-part~="header-utilities"] button[data-dsh-bottom-toggle] {
+  position: relative;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  margin-left: 12px;
+  padding: 0;
+  border-radius: 8px;
+}
+body[data-dsh-claude-style] [data-dsh-claude-part~="header-utilities"] button[data-dsh-bottom-toggle]::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -9px;
+  width: 1px;
+  height: 16px;
+  transform: translateY(-50%);
+  background: var(--dsh-claude-divider, rgba(0, 0, 0, 0.06));
+}
+body[data-dsh-claude-style] [data-dsh-claude-part~="header-utilities"] button[data-dsh-bottom-toggle][aria-pressed="true"] {
+  color: var(--dsw-alias-label-primary, #161616);
+  background: var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.06));
+}
+
+/* Normalize identified plates. Other slot contributions own their glyphs (D43). */
+body[data-dsh-claude-style] [data-dsh-claude-part~="header-utilities"] :is([data-session-panel-toggle], [data-dsh-bottom-toggle], .dsh-claude-rightbar-close) svg,
+body[data-dsh-claude-style] [data-dsh-claude-part~="header-corner"] [data-sidebar-right-expand] svg {
+  width: 16px;
+  height: 16px;
+}
+
+body[data-dsh-claude-style] [data-dsh-header-band~="actions"] [data-dsh-header-actions],
+body[data-dsh-claude-style] [data-dsh-header-band~="actions"] [data-dsh-header-corner] {
+  position: fixed;
+  /* Centred on the row's middle by half the 28px plate, without a transform:
+     a transformed cluster would become the containing block of the fixed
+     more-actions trigger it still holds in the DOM, and the trigger rides
+     beside the title in the viewport's own space. */
+  top: calc(var(--dsh-header-band-height, var(--dsh-windows-titlebar-height, 40px)) / 2 - 14px);
+  /* Both clusters keep their order and their air through this offset alone:
+     the corner sits off the caption buttons, the utilities off the corner. */
+  right: var(--dsh-header-band-right);
+  /* The utilities carry the host's own left margin for the row's flow; a
+     fixed box has no row to keep clear of. */
+  margin: 0;
+  z-index: var(--dsh-claude-layer-chrome);
+  -webkit-app-region: no-drag;
+}
+
+/* Bridge the 8px horizontal gaps and lower caption margin (y = 6..bandHeight)
+   without altering the clusters' measured boxes, keeping the top 6px resize edge clear (D40, D43). */
+body[data-dsh-claude-style] [data-dsh-header-band~="actions"] :is([data-dsh-header-actions], [data-dsh-header-corner])::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 calc(12px - var(--dsh-header-band-height, var(--dsh-windows-titlebar-height, 40px)) / 2) -8px;
+  z-index: -1;
+  -webkit-app-region: no-drag;
+}

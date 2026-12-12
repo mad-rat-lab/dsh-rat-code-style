@@ -1,0 +1,60 @@
+/**
+ * The settings store and the value each case starts it on: the plugin action
+ * patched with the markup payload, the identity name, and the settings the case
+ * seeds before the bundle.
+ */
+(function () {
+  var host = window.__dshSmokeHost
+  var CASE = host.CASE
+  var MARKUP = host.MARKUP
+
+  if (CASE === 'markup') {
+    var action = document.getElementById('plugin-action')
+    action.setAttribute('aria-label', MARKUP)
+    action.setAttribute('data-cordis-badge', MARKUP)
+  }
+  var username = CASE === 'markup' ? MARKUP : CASE === 'desktop' ? '' : 'Tester'
+  var formListeners = []
+  var formValue = { username: username, collapseFooter: true, homeLayout: CASE === 'studio' ? 'studio' : 'classic', brand: CASE === 'deepy' ? 'off' : undefined }
+  // The crab-states case picks the crab, whose states it walks through; the
+  // whalegirl case picks her, whose sheets it reads.
+  if (CASE === 'crab-states') formValue.mascot = 'crab'
+  if (CASE === 'whalegirl') formValue.mascot = 'whalegirl'
+  // The stats-inline case drives the dedicated dock line; the two popover cases
+  // keep the composer statistics bar off, which is the shipped default.
+  if (CASE === 'stats-inline') formValue.statsPosition = 'inline'
+  if (CASE === 'context-stats' || CASE === 'stats-compact') formValue.statsPosition = 'off'
+  // The switches-off case starts with every feature switch off.
+  if (CASE === 'switches-off') {
+    Object.assign(formValue, { permissionsControl: false, workspaceView: false, sidebarSearch: false, viewTabs: false, chatAnimations: false, composerScope: 'off' })
+  }
+  // The model-account case has a quick provider chosen: the account leads the
+  // first level and stays out of More models.
+  if (CASE === 'model-account') formValue.quickProviders = ['zai']
+  var notifyForm = function () {
+    for (var i = 0; i < formListeners.length; i++) formListeners[i]()
+  }
+  var form = {
+    // The deepy case stores the DeepSeek brand under the value earlier builds
+    // wrote for it ("off"), which has to read as the DeepSeek brand.
+    getSnapshot: function () { return { status: 'ready', value: formValue } },
+    subscribe: function (listener) {
+      formListeners.push(listener)
+      return function () {}
+    },
+    set: function (name, value) {
+      formValue[name] = value
+      notifyForm()
+      return Promise.resolve(true)
+    },
+  }
+  // The settings store, driven by hand: __pushForm writes a value and notifies
+  // the skin's subscription, which is what the settings page's own writes do.
+  window.__pushForm = function (patch) {
+    Object.assign(formValue, patch)
+    notifyForm()
+  }
+  host.form = form
+  host.formValue = formValue
+  host.formListeners = formListeners
+})()

@@ -1,0 +1,180 @@
+/* Styles the workspace view trigger and archived row action under the marks
+   packages/client/src/features/workspace/workspace-view.ts writes. */
+
+/* The section label gives way to a view menu trigger (the skin's own markup,
+   built by packages/client/src/features/workspace/view-menu.ts); its three
+   views are the host's own archived filter, so the tree below the header stays
+   the host's in 工作区 and 全部, and only 已归档 seats the skin's own list.
+   The trigger stands in the heading's place in every view, naming the view in
+   force: the heading's words are hidden whole, and the trigger's words stand
+   exactly where they stood. Its hover plate grows 6px around the words on
+   every side — the offsets below take that padding back off the measured
+   slot — so the target reads as one row-height plate without moving the text.
+   The trigger is absolute, so neither the header's height nor the actions'
+   position moves. */
+/* The host's own header attribute carries the reference even where the part's
+   host class is not met on the page. */
+body[data-dsh-claude-style] [data-sidebar-workspace-header] {
+  position: relative;
+}
+body[data-dsh-claude-style] [data-dsh-claude-part~="section-header"] {
+  position: relative;
+}
+body[data-dsh-claude-style] .dsh-claude-ws-menu-trigger {
+  position: absolute;
+  /* The heading's own text slot, measured by the pass (workspace-view.ts):
+     the host's header padding carries the label in from the header's edge.
+     The 6px padding grows the hover plate around the words; subtracting it
+     from the measured left and top keeps the words on the heading's own edge
+     and line, not pushed down and right by the plate. */
+  left: calc(var(--dsh-claude-ws-menu-left, 0px) - 6px);
+  top: calc(var(--dsh-claude-ws-menu-top, 0px) - 6px);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  font-family: var(--dsw-font-family);
+  font-size: calc(12px * var(--dsh-claude-interface-font-scale, 1));
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--dsw-alias-label-tertiary, #91888a);
+  cursor: pointer;
+  transition: background-color var(--dsh-claude-timing-feedback), color var(--dsh-claude-timing-feedback);
+}
+body[data-dsh-claude-style] .dsh-claude-ws-menu-trigger:hover,
+body[data-dsh-claude-style] .dsh-claude-ws-menu-trigger[data-open="true"] {
+  color: var(--dsw-alias-label-primary, #161616);
+  background: var(--dsh-claude-hover-bg, rgba(0, 0, 0, 0.08));
+}
+body[data-dsh-claude-style] .dsh-claude-ws-menu-caret {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+body[data-dsh-claude-style] .dsh-claude-ws-menu-caret svg {
+  width: 12px;
+  height: 12px;
+}
+body[data-dsh-claude-style] [data-dsh-claude-part~="section-label"][data-dsh-claude-ws-label] {
+  /* The heading gives way whole: the trigger replaces its words in every
+     view. inline-block aligns the measured box to the 16px line-height box
+     shared with the flex trigger label rather than font-dependent inline
+     ascent/descent metrics; visibility takes the label out of paint,
+     hit-testing and the accessibility tree while its layout box stays for
+     the pass to measure. */
+  display: inline-block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  visibility: hidden;
+}
+/* The view list's card is the shared popover card (shared/popover.css); it
+   opens under its trigger, so it grows from the top left. */
+body[data-dsh-claude-style] .dsh-claude-ws-menu {
+  position: fixed;
+  min-width: 128px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transform-origin: top left;
+}
+/* The 已归档 view is the skin's own list (archived-list.ts), not the host's
+   tree: the host would mount every archived conversation at once, which is what
+   slows the section down once the archive holds hundreds. The rows are seated in
+   the host's list seat, which stays the scroll port, and the host tree body gives
+   way (see host.sidebar-list-seat). */
+body[data-dsh-claude-style] [data-dsh-claude-ws-view="archived"] [data-dsh-claude-part~="tree-body"] {
+  display: none;
+}
+body[data-dsh-claude-style] .dsh-claude-ws-archived {
+  /* Layout only: the seat scrolls, this box just gives the rows the tree's rhythm. */
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 0 6px 16px;
+}
+body[data-dsh-claude-style] .dsh-claude-ws-archived-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--dsw-alias-label-secondary, #6f6a6b);
+}
+body[data-dsh-claude-style] .dsh-claude-ws-archived-row:hover,
+body[data-dsh-claude-style] .dsh-claude-ws-archived-row:focus-visible {
+  background: var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.05));
+  color: var(--dsw-alias-label-primary, #161616);
+}
+/* The title's tooltip anchor stands where the elided words stood: the flex item
+   the words ride in, so the row's layout and its ellipsis do not move. */
+body[data-dsh-claude-style] .dsh-claude-ws-archived-title-anchor {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+}
+
+body[data-dsh-claude-style] .dsh-claude-ws-archived-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+}
+body[data-dsh-claude-style] .dsh-claude-ws-archived-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  opacity: 0;
+  transition: opacity var(--dsh-claude-timing-feedback);
+}
+body[data-dsh-claude-style] .dsh-claude-ws-archived-row:hover .dsh-claude-ws-archived-actions,
+body[data-dsh-claude-style] .dsh-claude-ws-archived-row:focus-within .dsh-claude-ws-archived-actions {
+  opacity: 1;
+}
+/* The open/unarchive/delete entries stand in the host's own 16px row-action
+   box; the destructive hover ink is the skin's, as on the host's rows. */
+body[data-dsh-claude-style] :is(.dsh-claude-ws-archived-unarchive, .dsh-claude-ws-archived-delete) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: none;
+  border-radius: var(--dsw-radius-xs, 4px);
+  background: transparent;
+  color: var(--dsw-alias-label-tertiary, #b2acad);
+  cursor: pointer;
+  flex: none;
+  transition: background-color var(--dsh-claude-timing-feedback), color var(--dsh-claude-timing-feedback);
+}
+body[data-dsh-claude-style] .dsh-claude-ws-archived-unarchive:hover,
+body[data-dsh-claude-style] .dsh-claude-ws-archived-unarchive:focus-visible {
+  background: var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.05));
+  color: var(--dsw-alias-label-primary, #161616);
+}
+body[data-dsh-claude-style] .dsh-claude-ws-archived-delete:hover,
+body[data-dsh-claude-style] .dsh-claude-ws-archived-delete:focus-visible {
+  background: rgba(192, 57, 43, 0.12);
+  color: var(--dsw-alias-state-error-primary, #c0392b);
+}
+body[data-dsh-claude-style] .dsh-claude-ws-archived-empty {
+  padding: 12px 6px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--dsw-alias-label-tertiary, #b2acad);
+}

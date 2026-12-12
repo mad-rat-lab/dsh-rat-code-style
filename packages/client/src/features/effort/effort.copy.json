@@ -1,0 +1,8 @@
+{
+  "effortLabel": { "zh": "推理等级", "en": "Reasoning effort" },
+  "effortFaster": { "zh": "更快", "en": "Faster" },
+  "effortSmarter": { "zh": "更强", "en": "Smarter" },
+  "effortAccentTitle": { "zh": "推理等级强调色", "en": "Effort accent colour" },
+  "effortSliderTitle": { "zh": "推理等级滑块", "en": "Reasoning effort slider" },
+  "effortSliderDesc": { "zh": "在输入区工具栏显示推理等级按钮与调节滑块。", "en": "Show the reasoning effort button and slider in the composer toolbar." }
+}

@@ -1,0 +1,58 @@
+/* ── The rat ────────────────────────────────────────────────────────────────
+   Drawn on a 52×36 grid of cells at 2px a cell (104×72px), feet on the bottom
+   row, on the top edge of what he stands on. The window over the strip is in
+   mascot-frame.css; this file gives his size and placement, his ink mask and his
+   pointer window. The chase opens a second grid to his left, which never takes
+   the pointer. */
+
+/* On the home page's single-line card. */
+body[data-dsh-claude-style] .dsh-claude-crab {
+  position: absolute;
+  right: 0;
+  /* Feet on the card's edge: the card draws its outline inside its own box. */
+  bottom: 100%;
+  z-index: 1;
+  width: 104px;
+  height: 72px;
+  pointer-events: none;
+}
+
+/* A conversation's input area and the panels that take its card's place span
+   the whole column, so he is set in from the edge of the card they centre; those
+   panels start 6–8px above their card. */
+body[data-dsh-claude-style] [data-dsh-claude-crab-anchor="stack"] > .dsh-claude-crab {
+  right: max(var(--dsh-composer-side-clearance, 16px), (100% - var(--dsh-composer-card-max-width, 100%)) / 2);
+}
+
+body[data-dsh-claude-style] [data-dsh-claude-crab-anchor="panel"] > .dsh-claude-crab {
+  right: max(var(--dsh-composer-side-clearance, 16px) + 16px, (100% - var(--dsh-chat-content-width, 100%)) / 2);
+  bottom: calc(100% - 7px);
+}
+
+/* The strip is the mask's containing block; the art is one pixel a cell,
+   scaled to 2px — whole multiples, so `pixelated` keeps every cell square. */
+body[data-dsh-claude-style] .dsh-claude-crab-strip {
+  position: relative;
+  image-rendering: pixelated;
+}
+
+body[data-dsh-claude-style] .dsh-claude-crab-strip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--dsw-alias-label-tertiary, #91888a);
+  -webkit-mask: var(--dsh-claude-crab-ink, none) no-repeat 0 0 / 100% 100%;
+  mask: var(--dsh-claude-crab-ink, none) no-repeat 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+
+/* Rat Code Style: the rat fills nearly the whole grid. */
+body[data-dsh-claude-style] .dsh-claude-crab-hit {
+  position: absolute;
+  left: 8px;
+  top: 2px;
+  width: 96px;
+  height: 70px;
+  pointer-events: auto;
+  touch-action: none;
+}

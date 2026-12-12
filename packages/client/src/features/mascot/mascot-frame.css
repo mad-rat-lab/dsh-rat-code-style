@@ -1,0 +1,43 @@
+/* ── The mascot's frame mechanics ────────────────────────────────────────────
+   The rat stands in a window over a strip. When an animation starts the player
+   (packages/client/src/features/mascot/mascot-player.ts) writes the crop box, the
+   cell size, the frames per row and the sheet address as shared
+   `--dsh-claude-mascot-*` custom properties; each character's own stylesheet
+   sets only its size, placement, pointer window and the inks it paints. A host
+   placement slot or activity service retires the reads there. */
+
+/* Hidden until the first sheet has drawn a frame: a host half that predates the
+   sheets leaves no empty box to click on. */
+body[data-dsh-claude-style] .dsh-claude-crab:not([data-ready]) {
+  visibility: hidden;
+}
+
+/* The anchor the mascot is placed in is its containing block. */
+body[data-dsh-claude-style] :is(
+  [data-dsh-claude-crab-anchor="stack"], [data-dsh-claude-crab-anchor="panel"]
+) {
+  position: relative;
+}
+
+/* The sprite's window: the crop box, clipping the rest of the sheet. */
+body[data-dsh-claude-style] .dsh-claude-crab-sprite {
+  position: absolute;
+  left: calc(var(--dsh-claude-mascot-x, 0) * 2px);
+  top: calc(var(--dsh-claude-mascot-y, 0) * 2px);
+  width: calc(var(--dsh-claude-mascot-w, 0) * 2px);
+  height: calc(var(--dsh-claude-mascot-h, 0) * 2px);
+  overflow: hidden;
+}
+
+/* The whole sheet lies on the strip and a frame is shown by translating it —
+   a transform composites, where a background-position would repaint. One cell
+   is `--dsh-claude-mascot-cell-w` wide; the strip and the background are
+   `--dsh-claude-mascot-columns` of them across. */
+body[data-dsh-claude-style] .dsh-claude-crab-strip {
+  display: block;
+  width: calc(var(--dsh-claude-mascot-cell-w, 0) * var(--dsh-claude-mascot-columns, 8) * 2px);
+  height: calc(var(--dsh-claude-mascot-strip-h, 0) * 2px);
+  background-image: var(--dsh-claude-mascot-sheet, none);
+  background-repeat: no-repeat;
+  background-size: calc(var(--dsh-claude-mascot-cell-w, 0) * var(--dsh-claude-mascot-columns, 8) * 2px) auto;
+}

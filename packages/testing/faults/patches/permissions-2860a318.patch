@@ -1,0 +1,12 @@
+diff --git a/packages/client/src/features/permissions/permissions.ts b/packages/client/src/features/permissions/permissions.ts
+--- a/packages/client/src/features/permissions/permissions.ts
++++ b/packages/client/src/features/permissions/permissions.ts
+@@ -287,7 +287,7 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
+       if (item.disabled !== coldStart) item.disabled = coldStart
+       const isCurrent = item.getAttribute('data-preset') === preset
+       item.toggleAttribute('data-active', isCurrent)
+-      item.setAttribute('aria-checked', String(isCurrent))
++      setAttributeIfChanged(item, 'aria-checked', String(isCurrent))
+     }
+     segmentPill.sync(group)
+   }

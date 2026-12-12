@@ -1,0 +1,11 @@
+diff --git a/packages/client/src/core/selection-paint.ts b/packages/client/src/core/selection-paint.ts
+--- a/packages/client/src/core/selection-paint.ts
++++ b/packages/client/src/core/selection-paint.ts
+@@ -87,7 +87,6 @@ export function installSelectionPaint() {
+   document.addEventListener('selectstart', onSelectStart, true)
+   document.addEventListener('selectionchange', onSelectionChange)
+   window.addEventListener('focus', onFocusChange, true)
+-  window.addEventListener('blur', onFocusChange, true)
+   onSelectionChange()
+ 
+   return () => {

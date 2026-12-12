@@ -1,0 +1,11 @@
+{
+  "id": "rat-code-style",
+  "name": "Rat Code Style",
+  "tagline": "Rat Lab theme for DeepSeek Harness",
+  "accent": "#3f8a60",
+  "bodyAttr": "data-dsh-claude-style",
+  "package": "dsh-rat-code-style",
+  "wiring": {
+    "id": "ui-skin-rat-code-style"
+  }
+}

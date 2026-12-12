@@ -1,0 +1,50 @@
+MIT License
+
+Copyright (c) 2026 Nwflower (dsh-claude-style)
+Copyright (c) 2026 zackhng (Rat Code Style changes, the rat and the cat)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Sodium engine notice: the files under `packages/client/src/features/sodium/` and
+`packages/engine/src/sheet-rewrite.ts` are the Sodium rendering engine. They are
+licensed under the PolyForm Shield License 1.0.0, **not** under the MIT license
+above; the terms are in `packages/client/src/features/sodium/LICENSE`. Read,
+change and redistribute them, but not to provide a product competing with this
+plugin. Releases up to and including 0.17.0 were published under the MIT license;
+this license applies to the releases published after it.
+
+Font files notice:
+
+- `packages/assets/src/fonts/JetBrainsMonoVariable.woff2`,
+  `packages/assets/src/fonts/JetBrainsMonoItalicVariable.woff2` (JetBrains Mono),
+  `packages/assets/src/fonts/InterVariable.woff2` (Inter),
+  `packages/assets/src/fonts/NotoSerifVariable.woff2` (Noto Serif), and
+  `packages/assets/src/fonts/ClaudeStylePixel.woff2` (PoxiaoPixel subset) are
+  distributed under the SIL Open Font License 1.1
+  (`packages/assets/src/fonts/OFL.txt`; the package carries them under
+  `lib/fonts/`). They may be redistributed with this plugin.
+
+- `packages/assets/src/fonts/NewRocker.woff2` (New Rocker) is distributed under
+  the SIL Open Font License 1.1.
+
+Rat Code Style is an unofficial fork of dsh-claude-style
+(https://github.com/Nwflower/dsh-claude-style). It is not affiliated with or
+endorsed by Nwflower, DeepSeek or Anthropic.

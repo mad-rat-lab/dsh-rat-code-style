@@ -1,0 +1,206 @@
+{
+  "sessionPanelTitle": {
+    "zh": "会话面板详情",
+    "en": "Session panel details"
+  },
+  "sessionPanelDesc": {
+    "zh": "在会话面板展示上下文、会话统计、Token 用量与产出分节，并补充本机与预设信息。",
+    "en": "Add context, session stats, token usage and outputs sections to the session panel, along with computer and preset rows."
+  },
+  "thisComputer": {
+    "zh": "本机",
+    "en": "This computer"
+  },
+  "context": {
+    "zh": "上下文",
+    "en": "Context"
+  },
+  "contextUsedPct": {
+    "zh": "已用 {percent}%",
+    "en": "{percent}% used"
+  },
+  "contextFree": {
+    "zh": "剩余空间",
+    "en": "Free space"
+  },
+  "systemTokens": {
+    "zh": "系统提示",
+    "en": "System prompt"
+  },
+  "capabilityTokens": {
+    "zh": "工具、技能和 MCP",
+    "en": "Tools, skills & MCP"
+  },
+  "capabilityToolsMcp": {
+    "zh": "工具和 MCP",
+    "en": "Tools & MCP"
+  },
+  "capabilityToolsSkills": {
+    "zh": "工具和技能",
+    "en": "Tools & skills"
+  },
+  "capabilityToolsOnly": {
+    "zh": "系统工具",
+    "en": "System tools"
+  },
+  "conversationTokens": {
+    "zh": "对话正文",
+    "en": "Conversation"
+  },
+  "reasoningTokens": {
+    "zh": "推理过程",
+    "en": "Reasoning"
+  },
+  "toolCallTokens": {
+    "zh": "执行过程",
+    "en": "Execution"
+  },
+  "attachmentTokens": {
+    "zh": "文件与图片",
+    "en": "Files & images"
+  },
+  "injectionTokens": {
+    "zh": "上下文注入",
+    "en": "Context injection"
+  },
+  "contextEstimate": {
+    "zh": "各分项按发送内容估算并按已用上下文比例折算；百分比相对于整个上下文窗口。",
+    "en": "Each category is estimated from sent content and scaled across used context; percentages are relative to the full context window."
+  },
+  "compactDistance": {
+    "zh": "距离自动压缩还有 {tokens}",
+    "en": "{tokens} until auto-compact"
+  },
+  "compactNow": {
+    "zh": "压缩会话",
+    "en": "Compact session"
+  },
+  "compactRunning": {
+    "zh": "正在压缩…",
+    "en": "Compacting…"
+  },
+  "compactDone": {
+    "zh": "已压缩",
+    "en": "Compacted"
+  },
+  "compactNoAgent": {
+    "zh": "这个会话没有运行中的对话，无法压缩",
+    "en": "This session has no live agent to compact"
+  },
+  "compactUnavailable": {
+    "zh": "当前环境不支持会话压缩",
+    "en": "Session compaction is unavailable"
+  },
+  "compactFailed": {
+    "zh": "压缩没有完成",
+    "en": "Compaction did not finish"
+  },
+  "toolResultTokens": {
+    "zh": "工具结果",
+    "en": "Tool results"
+  },
+  "outputs": {
+    "zh": "产出",
+    "en": "Outputs"
+  },
+  "presented": {
+    "zh": "已展示",
+    "en": "Presented"
+  },
+  "running": {
+    "zh": "运行中",
+    "en": "Running"
+  },
+  "idle": {
+    "zh": "空闲",
+    "en": "Idle"
+  },
+  "failed": {
+    "zh": "失败",
+    "en": "Failed"
+  },
+  "noContext": {
+    "zh": "暂无上下文数据",
+    "en": "No context data yet"
+  },
+  "unavailable": {
+    "zh": "会话总览暂不可用",
+    "en": "The session overview is unavailable"
+  },
+  "showMore": {
+    "zh": "再显示 {count} 项",
+    "en": "Show {count} more"
+  },
+  "showLess": {
+    "zh": "收起",
+    "en": "Show less"
+  },
+  "foldName": {
+    "zh": "{label}：{list}",
+    "en": "{label}: {list}"
+  },
+  "sectionItems": {
+    "zh": "{count} 项",
+    "en": "{count} items"
+  },
+  "sectionTurns": {
+    "zh": "{count} 回合",
+    "en": "{count} turns"
+  },
+  "sessionStats": {
+    "zh": "会话统计",
+    "en": "Session stats"
+  },
+  "tokenUsage": {
+    "zh": "Token 用量",
+    "en": "Token usage"
+  },
+  "statsModelTime": {
+    "zh": "模型用时",
+    "en": "Model time"
+  },
+  "statsToolTime": {
+    "zh": "工具调用用时",
+    "en": "Tool time"
+  },
+  "statsFirstToken": {
+    "zh": "首 token 平均",
+    "en": "First token avg"
+  },
+  "statsOutputSpeed": {
+    "zh": "输出速度",
+    "en": "Output speed"
+  },
+  "statsCost": {
+    "zh": "费用",
+    "en": "Cost"
+  },
+  "statsCacheHit": {
+    "zh": "缓存命中",
+    "en": "Cache hit"
+  },
+  "statsUncachedInput": {
+    "zh": "未缓存输入",
+    "en": "Uncached input"
+  },
+  "statsCacheRead": {
+    "zh": "缓存读取",
+    "en": "Cache read"
+  },
+  "statsCacheWrite": {
+    "zh": "缓存写入",
+    "en": "Cache write"
+  },
+  "statsOutput": {
+    "zh": "输出",
+    "en": "Output"
+  },
+  "statsTurns": {
+    "zh": "回合",
+    "en": "Turns"
+  },
+  "statsSteps": {
+    "zh": "步骤",
+    "en": "Steps"
+  }
+}

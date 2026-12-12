@@ -1,0 +1,4 @@
+{
+  "sodiumTitle": { "zh": "钠（Sodium）渲染引擎", "en": "Sodium rendering engine" },
+  "sodiumDesc": { "zh": "优化长对话中的样式计算性能。", "en": "Speed up style recalculation in long conversations." }
+}

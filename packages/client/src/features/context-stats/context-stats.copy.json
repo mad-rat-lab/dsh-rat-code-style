@@ -1,0 +1,254 @@
+{
+  "contextTotalTime": {
+    "zh": "总用时",
+    "en": "Total time"
+  },
+  "contextCost": {
+    "zh": "费用",
+    "en": "Cost"
+  },
+  "statsLineLabel": {
+    "zh": "对话统计信息",
+    "en": "Conversation statistics"
+  },
+  "contextDisplayTitle": {
+    "zh": "上下文占用图示",
+    "en": "Context meter"
+  },
+  "contextDisplayPie": {
+    "zh": "饼图",
+    "en": "Pie"
+  },
+  "contextDisplayRing": {
+    "zh": "圆环",
+    "en": "Ring"
+  },
+  "contextRampTitle": {
+    "zh": "占用色带",
+    "en": "Color ramp"
+  },
+  "contextRampDesc": {
+    "zh": "按上下文占用比例映射图示与百分比的颜色过渡。",
+    "en": "Map meter and percentage colors across context usage."
+  },
+  "contextRampPresetDefault": {
+    "zh": "默认绿橙红",
+    "en": "Green to red"
+  },
+  "contextRampPresetClassic": {
+    "zh": "蓝黄红",
+    "en": "Blue, yellow, red"
+  },
+  "contextRampPresetCustom": {
+    "zh": "自定义",
+    "en": "Custom"
+  },
+  "contextRampAddHint": {
+    "zh": "点击色带空白处添加色标（最多 {max} 个）",
+    "en": "Click the bar to add a stop (up to {max})"
+  },
+  "contextRampStopLabel": {
+    "zh": "色标 {index} · {percent}%",
+    "en": "Stop {index} · {percent}%"
+  },
+  "contextRampStopColor": {
+    "zh": "色标颜色",
+    "en": "Stop color"
+  },
+  "contextRampStopHex": {
+    "zh": "十六进制色值",
+    "en": "Hex color"
+  },
+  "contextRampStopPercent": {
+    "zh": "色标阈值百分比",
+    "en": "Stop threshold percentage"
+  },
+  "contextRampStopRemove": {
+    "zh": "移除色标",
+    "en": "Remove stop"
+  },
+  "contextNumbersTitle": {
+    "zh": "上下文占用百分比",
+    "en": "Context percentage"
+  },
+  "statsPositionTitle": {
+    "zh": "对话统计栏",
+    "en": "Conversation statistics bar"
+  },
+  "statsPositionDesc": {
+    "zh": "在输入区实时展示当前会话的用量与性能指标。",
+    "en": "Show live session usage and timing metrics in the composer."
+  },
+  "statsPositionFooter": {
+    "zh": "随宽度同行",
+    "en": "Inline with toolbar"
+  },
+  "statsPositionInline": {
+    "zh": "独立成行",
+    "en": "On its own line"
+  },
+  "statsSamplePrompt": {
+    "zh": "继续推进当前任务…",
+    "en": "Continue with this task…"
+  },
+  "statsSampleTurnsSteps": {
+    "zh": "4 轮 12 步",
+    "en": "4 turns · 12 steps"
+  },
+  "statsSamplePerm": {
+    "zh": "自动编辑",
+    "en": "Accept edits"
+  },
+  "statsFooterAlignTitle": {
+    "zh": "水平位置",
+    "en": "Horizontal position"
+  },
+  "statsFooterAlignLeft": {
+    "zh": "左侧",
+    "en": "Left"
+  },
+  "statsFooterAlignCenter": {
+    "zh": "居中",
+    "en": "Center"
+  },
+  "statsFooterAlignRight": {
+    "zh": "右侧",
+    "en": "Right"
+  },
+  "statsMetricsTitle": {
+    "zh": "显示指标",
+    "en": "Shown figures"
+  },
+  "statsMetricsDesc": {
+    "zh": "选择统计栏实时展示的会话聚合指标，至少保留一项。",
+    "en": "Choose which session figures appear in the bar; at least one stays on."
+  },
+  "statsFooterCostTitle": {
+    "zh": "会话费用",
+    "en": "Session cost"
+  },
+  "statsFooterTotalTitle": {
+    "zh": "Token 用量",
+    "en": "Token usage"
+  },
+  "statsFooterCacheTitle": {
+    "zh": "缓存命中率",
+    "en": "Cache-hit rate"
+  },
+  "statsFooterSpeedTitle": {
+    "zh": "输出速度",
+    "en": "Output speed"
+  },
+  "statsFooterTtftTitle": {
+    "zh": "首 Token 时间",
+    "en": "Time to first token"
+  },
+  "statsFooterCountsTitle": {
+    "zh": "轮次与步数",
+    "en": "Turns and steps"
+  },
+  "statsCostBillingOffNote": {
+    "zh": "「计费币种」设为人民币或美元后显示会话费用。",
+    "en": "Pick CNY or USD in Billing currency to show session cost."
+  },
+  "statsFooterTokenFormatTitle": {
+    "zh": "Token 单位",
+    "en": "Token units"
+  },
+  "statsFooterTokenDigitsSample": {
+    "zh": "1,000,000 tok",
+    "en": "1,000,000 tok"
+  },
+  "statsFooterTokenUnitsSample": {
+    "zh": "1.0M tok",
+    "en": "1.0M tok"
+  },
+  "billingCurrencyTitle": {
+    "zh": "计费币种",
+    "en": "Billing currency"
+  },
+  "billingCurrencyOff": {
+    "zh": "关闭",
+    "en": "Off"
+  },
+  "billingCurrencyCny": {
+    "zh": "人民币",
+    "en": "CNY"
+  },
+  "billingCurrencyUsd": {
+    "zh": "美元",
+    "en": "USD"
+  },
+  "billingTableTitle": {
+    "zh": "自定义计费表",
+    "en": "Custom price table"
+  },
+  "billingTableDesc": {
+    "zh": "按模型覆盖默认单价，同名条目优先于内置价格表。",
+    "en": "Override default rates per model; matching entries take precedence over built-in tables."
+  },
+  "billingTableEdit": {
+    "zh": "编辑",
+    "en": "Edit"
+  },
+  "billingTableCount": {
+    "zh": "{count} 条",
+    "en": "{count} rows"
+  },
+  "billingTableCountMissing": {
+    "zh": "{count} 条 · {missing} 个模型尚未计价",
+    "en": "{count} rows · {missing} unpriced models"
+  },
+  "billingTableUnit": {
+    "zh": "单位：{currency} / 百万 token",
+    "en": "Rates: {currency} per million tokens"
+  },
+  "billingTableLegend": {
+    "zh": "缓存读 · 输入 · 输出",
+    "en": "Cache read · Input · Output"
+  },
+  "billingTableModel": {
+    "zh": "模型",
+    "en": "Model"
+  },
+  "billingTableCacheRead": {
+    "zh": "缓存读",
+    "en": "Cache read"
+  },
+  "billingTableInput": {
+    "zh": "输入",
+    "en": "Input"
+  },
+  "billingTableOutput": {
+    "zh": "输出",
+    "en": "Output"
+  },
+  "billingTableAdd": {
+    "zh": "＋ 添加一行",
+    "en": "+ Add a row"
+  },
+  "billingTableLimit": {
+    "zh": "最多 {count} 条",
+    "en": "Up to {count} rows"
+  },
+  "billingTableHint": {
+    "zh": "模型名按价格表的写法填，大小写与 provider/ 前缀都不影响匹配；同名以这里的为准。",
+    "en": "Name a model as the tables do: case and a provider/ prefix do not affect the match, and a row here wins over the tables."
+  },
+  "billingTableRemove": {
+    "zh": "移除这一行",
+    "en": "Remove this row"
+  },
+  "billingTableCancel": {
+    "zh": "取消",
+    "en": "Cancel"
+  },
+  "billingTableSave": {
+    "zh": "保存",
+    "en": "Save"
+  },
+  "billingTableClose": {
+    "zh": "关闭",
+    "en": "Close"
+  }
+}

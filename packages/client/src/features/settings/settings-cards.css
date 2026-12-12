@@ -1,0 +1,375 @@
+/* This sheet owns the picker grid and the card shell, settings.css owns the row
+   shell, and a sample's own paint lives in the sheet of the feature it shows
+   (features/caret/caret.css, features/chat-wait/chat-wait.css). Named choices
+   can carry a visible label beside their preview. */
+
+body[data-dsh-claude-style] .dsh-claude-settings-row-block > .dsh-claude-preview-picker {
+  align-self: stretch;
+}
+
+/* A block row's title line with an aside: the text on the left and the control
+   on the right while the two share a line, the control on the next line, at the
+   row's left edge, when the text's room would fall under its basis. */
+body[data-dsh-claude-style] .dsh-claude-settings-row-head {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 8px;
+}
+
+body[data-dsh-claude-style] .dsh-claude-settings-row-aside {
+  flex: none;
+}
+
+/* The settings page's pickers are one control: a grid of cards, one per choice,
+   spanning the row it sits in. The theme style's cards carry the brand's mark
+   over its name; the waiting line's paint cards carry the line's words wearing
+   the paint itself, which is why both read shared/motion.css; the caret's cards
+   carry a sample line with the caret doing what the choice says; the reveal's
+   carry a sample line whose characters arrive one after another; the ongoing
+   effect's carry a title followed by its status marker. The waiting line's and
+   the caret's samples are painted by those features' own sheets; this one owns
+   the shell every card stands in. The brand
+   marks are the same assets the sidebar and hero paint — Claude's clay
+   starburst, DeepSeek's whale in brand blue — inlined as CSS data URIs, so they
+   read in full colour on either theme: a new brand is one option in
+   settings-tab-general.ts and one [data-brand] rule here. */
+body[data-dsh-claude-style] .dsh-claude-preview-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 8px;
+}
+
+body[data-dsh-claude-style] :is(.dsh-claude-preview-card, .dsh-claude-palette-card, .dsh-claude-typeface-card) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: 12px;
+  background: var(--dsh-claude-card);
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  transition: border-color var(--dsh-claude-timing-feedback), box-shadow var(--dsh-claude-timing-feedback);
+}
+
+body[data-dsh-claude-style] .dsh-claude-preview-card {
+  appearance: none;
+  margin: 0;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 12px 10px;
+  cursor: pointer;
+}
+
+body[data-dsh-claude-style] :is(.dsh-claude-preview-card:not(:disabled, [aria-disabled="true"], [data-active]), .dsh-claude-palette-card[role="button"]:not([data-active]), .dsh-claude-typeface-card:not([data-open])):hover {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+body[data-dsh-claude-style] :is(.dsh-claude-preview-card[data-active], .dsh-claude-palette-card[data-active], .dsh-claude-typeface-card[data-open]) {
+  border-color: var(--dsw-alias-brand-primary, #3f8a60);
+  box-shadow: 0 0 0 1px var(--dsw-alias-brand-primary, #3f8a60);
+}
+
+body[data-dsh-claude-style] .dsh-claude-preview-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 16px;
+}
+
+body[data-dsh-claude-style] :is(.dsh-claude-preview-card-action, .dsh-claude-palette-reset, .dsh-claude-palette-manage, .dsh-claude-settings-zoom-reset) {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--dsw-alias-label-tertiary);
+  font: inherit;
+  font-size: calc(12px * var(--dsh-claude-interface-font-scale, 1));
+  line-height: 16px;
+  cursor: pointer;
+  transition: color var(--dsh-claude-timing-feedback);
+}
+
+body[data-dsh-claude-style] :is(.dsh-claude-preview-card-action, .dsh-claude-palette-reset, .dsh-claude-palette-manage, .dsh-claude-settings-zoom-reset):hover:not(:disabled) {
+  color: var(--dsw-alias-label-primary);
+}
+
+body[data-dsh-claude-style] .dsh-claude-brand-card-logo {
+  width: 32px;
+  height: 32px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+body[data-dsh-claude-style] .dsh-claude-brand-card-logo[data-brand="claude"] {
+  background-image: var(--dsh-claude-image-claude-mark-clay);
+}
+
+/* The theme style's card reads left to right: the mark, then the brand's word.
+   Claude's word is the sidebar's own wordmark, masked over the label colour;
+   DeepSeek's lockup carries its whale and its word as one piece, the whale in
+   brand blue on either canvas. */
+body[data-dsh-claude-style] .dsh-claude-brand-card {
+  flex-direction: row;
+  gap: 10px;
+  min-height: 64px;
+  padding: 14px 12px;
+}
+
+body[data-dsh-claude-style] .dsh-claude-brand-card-word {
+  flex: none;
+  width: calc(16px * 512.22 / 121.54);
+  height: 16px;
+  background-color: currentColor;
+}
+
+body[data-dsh-claude-style] .dsh-claude-brand-card-lockup {
+  display: block;
+  height: 22px;
+  max-width: 100%;
+}
+
+body[data-dsh-claude-style] .dsh-claude-brand-card-lockup svg {
+  display: block;
+  height: 100%;
+  width: auto;
+  overflow: visible;
+}
+
+body[data-dsh-claude-style] .dsh-claude-brand-card-lockup .dsh-combine-mark-mono:not(.dsh-combine-mark-color) {
+  display: none;
+}
+
+/* A reveal card holds one sample line whose characters arrive one after
+   another, centred and never wrapped. The fade card fades each character in as
+   it is handed its turn; the other hands it over with nothing between, which is
+   what the conversation looks like while the fade is off. */
+body[data-dsh-claude-style] .dsh-claude-reveal-card {
+  min-height: 64px;
+  padding: 14px 12px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+body[data-dsh-claude-style] .dsh-claude-reveal-sample {
+  display: block;
+  font-size: calc(14px * var(--dsh-claude-interface-font-scale, 1));
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+/* One character of the sample: unseen until its turn comes, holding its box
+   while it waits so the line is the same width from the first frame. */
+body[data-dsh-claude-style] .dsh-claude-reveal-piece {
+  opacity: 0;
+}
+
+body[data-dsh-claude-style] .dsh-claude-reveal-card:not([data-fade]) .dsh-claude-reveal-piece[data-in] {
+  opacity: 1;
+}
+
+/* The fade card's character arrives the way a streamed one does: it lands unseen
+   and settles over the reveal's own duration (constants.ts
+   CHAT_REVEAL_MIN_OPACITY, tokens.json --dsh-claude-duration-stream-fade). An
+   animation rather than a transition, because the piece is handed its turn by an
+   attribute and the frame it lands on has to be the unseen one rather than a
+   step along the way. */
+body[data-dsh-claude-style] .dsh-claude-reveal-card[data-fade] .dsh-claude-reveal-piece[data-in] {
+  opacity: 1;
+  animation: dsh-claude-fade-in var(--dsh-claude-duration-stream-fade) var(--dsh-claude-ease-out) both;
+}
+
+/* The reader's animation choice (D40): both samples stand whole, which is what
+   the conversation does while the fade is held still. */
+body[data-dsh-claude-style][data-dsh-claude-motion="reduced"] .dsh-claude-reveal-piece {
+  opacity: 1;
+  animation: none;
+}
+
+/* A message-entrance card holds a two-row conversation of the reader's own
+   messages. Each turn the picker appends one new message to the column — with
+   the arrival the card stands for — and lifts the column by the row the message
+   takes, so the messages already there are pushed up and the top one leaves
+   through the card's own top edge, the way the transcript does it. The two
+   cards differ in nothing but that arrival: the message growing where it lands
+   (shared/motion.css) or the message coming up from below the box it was typed
+   in (features/chat-send/, constants.ts MESSAGE_ENTER_MODES). */
+body[data-dsh-claude-style] .dsh-claude-enter-card {
+  min-height: 64px;
+  padding: 14px 12px;
+  color: var(--dsw-alias-label-secondary);
+  /* One bubble is 25px tall and two of them are a row apart: the card's own
+     geometry, read by the column and by the picker's lift (settings-tab-motion.ts). */
+  --dsh-claude-enter-row: 28px;
+  --dsh-claude-enter-gap: 3px;
+}
+
+/* Two rows, and nothing of a third: a message arriving from outside the box
+   shows itself the moment it crosses the bottom edge, which is where the box it
+   was typed in sits below the card. */
+body[data-dsh-claude-style] .dsh-claude-enter-sample {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-self: stretch;
+  width: 100%;
+  box-sizing: border-box;
+  height: calc(2 * var(--dsh-claude-enter-row) - var(--dsh-claude-enter-gap));
+  overflow: hidden;
+  font-size: calc(12px * var(--dsh-claude-interface-font-scale, 1));
+  line-height: 17px;
+  white-space: nowrap;
+}
+
+/* The column of messages, against the right edge and a gap apart. Its lift is a
+   transform, so the box stands still while the messages inside it move. */
+body[data-dsh-claude-style] .dsh-claude-enter-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--dsh-claude-enter-gap);
+  transition: transform var(--dsh-claude-duration-enter) var(--dsh-claude-ease-settle);
+}
+
+body[data-dsh-claude-style] .dsh-claude-enter-bubble {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 4px 9px;
+  border-radius: 13px;
+  background: var(--dsw-specific-bubble);
+  color: var(--dsw-alias-label-primary);
+  /* The corner the message grows about: its own bottom-right one, the side it
+     was sent from. */
+  transform-origin: 100% 100%;
+}
+
+/* The message growing where it lands: the row's own entrance, so the card and
+   the conversation play the same animation. */
+body[data-dsh-claude-style] .dsh-claude-enter-card[data-enter="grow"] .dsh-claude-enter-bubble {
+  animation: dsh-claude-enter-grow var(--dsh-claude-duration-enter) var(--dsh-claude-ease-enter) both;
+}
+
+/* The message coming up from below, size and position together: the spring the
+   landing has, written out as sixteen linear steps (damping ratio 0.68, angular
+   frequency 22 rad/s — a 5.4% overshoot, settled in about a quarter of a second)
+   over a travel of one row, which is where the box it was typed in sits below
+   the card. */
+body[data-dsh-claude-style] .dsh-claude-enter-card[data-enter="flight"] .dsh-claude-enter-bubble {
+  animation: dsh-claude-enter-card-rise var(--dsh-claude-duration-enter) linear both;
+}
+
+@keyframes dsh-claude-enter-card-rise {
+  0% { transform: translateY(var(--dsh-claude-enter-row)) scale(0.6); }
+  6.25% { transform: translateY(25.79px) scale(0.632); }
+  12.5% { transform: translateY(20.88px) scale(0.702); }
+  18.75% { transform: translateY(15.19px) scale(0.783); }
+  25% { transform: translateY(9.88px) scale(0.859); }
+  31.25% { transform: translateY(5.55px) scale(0.921); }
+  37.5% { transform: translateY(2.37px) scale(0.966); }
+  43.75% { transform: translateY(0.28px) scale(0.996); }
+  50% { transform: translateY(-0.9px) scale(1.013); }
+  56.25% { transform: translateY(-1.43px) scale(1.02); }
+  62.5% { transform: translateY(-1.51px) scale(1.022); }
+  68.75% { transform: translateY(-1.34px) scale(1.019); }
+  75% { transform: translateY(-1.05px) scale(1.015); }
+  81.25% { transform: translateY(-0.75px) scale(1.011); }
+  87.5% { transform: translateY(-0.47px) scale(1.007); }
+  93.75% { transform: translateY(-0.25px) scale(1.004); }
+  100% { transform: none; }
+}
+
+/* A message already on the card when the reader arrives, and the one the lift
+   has left behind: neither plays the arrival. This rule is written after the two
+   above on purpose — same specificity, so order is what decides. */
+body[data-dsh-claude-style] .dsh-claude-enter-bubble[data-standing] {
+  animation: none;
+}
+
+/* The reader's animation choice (D40): the messages stand where they are and the
+   column does not move. */
+body[data-dsh-claude-style][data-dsh-claude-motion="reduced"] .dsh-claude-enter-bubble {
+  animation: none;
+}
+
+body[data-dsh-claude-style][data-dsh-claude-motion="reduced"] .dsh-claude-enter-stack {
+  transition: none;
+}
+
+/* The label stays outside the preview paint. Shared ongoing classes own the
+   effect and its motion/color fallbacks; settings owns only the layout. */
+body[data-dsh-claude-style] .dsh-claude-ongoing-card {
+  min-width: 0;
+  min-height: 64px;
+  padding: 14px 12px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+body[data-dsh-claude-style] :is(.dsh-claude-settings-card-label, .dsh-claude-palette-card-name, .dsh-claude-typeface-name) {
+  font-size: calc(13px * var(--dsh-claude-interface-font-scale, 1));
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--dsw-alias-label-primary);
+}
+
+body[data-dsh-claude-style] .dsh-claude-ongoing-sample {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  font-size: calc(12px * var(--dsh-claude-interface-font-scale, 1));
+  line-height: 20px;
+}
+
+body[data-dsh-claude-style] .dsh-claude-ongoing-sample-title {
+  color: var(--dsw-alias-label-secondary);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body[data-dsh-claude-style][data-ds-dark-theme] .dsh-claude-ongoing-sample-title {
+  color: var(--dsw-alias-label-tertiary);
+}
+
+/* The rows whose cards show a motion (`stillWhenReduced`, core/feature.ts) stand
+   as stills that keep the two choices apart: the choice stays editable and the
+   row says it takes no effect. The cards are dimmed with the row's note, and each
+   still is a frame of the effect the card stands for. */
+body[data-dsh-claude-style][data-dsh-claude-motion="reduced"] :is(.dsh-claude-motion-card, .dsh-claude-caret-card, .dsh-claude-reveal-card, .dsh-claude-enter-card) {
+  opacity: 0.72;
+}
+
+/* The fade's last characters on the faintest steps of their arrival; the other
+   card's line is whole. */
+body[data-dsh-claude-style][data-dsh-claude-motion="reduced"] .dsh-claude-reveal-card[data-fade] .dsh-claude-reveal-piece:nth-last-child(1) {
+  opacity: 0.2;
+}
+
+body[data-dsh-claude-style][data-dsh-claude-motion="reduced"] .dsh-claude-reveal-card[data-fade] .dsh-claude-reveal-piece:nth-last-child(2) {
+  opacity: 0.4;
+}
+
+body[data-dsh-claude-style][data-dsh-claude-motion="reduced"] .dsh-claude-reveal-card[data-fade] .dsh-claude-reveal-piece:nth-last-child(3) {
+  opacity: 0.6;
+}
+
+body[data-dsh-claude-style][data-dsh-claude-motion="reduced"] .dsh-claude-reveal-card[data-fade] .dsh-claude-reveal-piece:nth-last-child(4) {
+  opacity: 0.8;
+}
+
+/* The arriving message caught mid-way: grown part of the size about its own
+   corner, or still below its place on the way up. */
+body[data-dsh-claude-style][data-dsh-claude-motion="reduced"] .dsh-claude-enter-card[data-enter="grow"] .dsh-claude-enter-bubble:not([data-standing]) {
+  transform: scale(0.78);
+}
+
+body[data-dsh-claude-style][data-dsh-claude-motion="reduced"] .dsh-claude-enter-card[data-enter="flight"] .dsh-claude-enter-bubble:not([data-standing]) {
+  transform: translateY(10px) scale(0.92);
+}

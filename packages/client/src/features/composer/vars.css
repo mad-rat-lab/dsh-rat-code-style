@@ -1,0 +1,16 @@
+
+/* The fade band's height and the tone band are values, not looks: the wait
+   badge and the panels standing above the composer read them too, so they are
+   declared on the document outside the composer gate (D9). The rules they feed
+   stay under the gate. */
+
+body[data-dsh-claude-style] {
+  --dsh-composer-fade-h: 40px;
+  /* One box and one ink strength for the controls on the composer's bottom
+     line: their words share a control height and tail, and resolve to full
+     strength under the pointer instead of each taking a colour of its own. */
+  --dsh-claude-footer-control-height: 28px;
+  --dsh-claude-footer-control-pad: 2px;
+  --dsh-claude-footer-ink-opacity: 0.72;
+  --dsh-claude-footer-ink-hover-opacity: 1;
+}

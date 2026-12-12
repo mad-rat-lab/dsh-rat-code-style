@@ -1,0 +1,32 @@
+diff --git a/packages/client/src/features/context-stats/stats-binding.ts b/packages/client/src/features/context-stats/stats-binding.ts
+--- a/packages/client/src/features/context-stats/stats-binding.ts
++++ b/packages/client/src/features/context-stats/stats-binding.ts
+@@ -132,7 +132,12 @@ export function createContextStatsBinding(ring: () => HTMLElement | null) {
+     const surface = dwellFace
+     dwellFace = null
+     openContextPanel(surface)
+-  }, closeContextPanel, POPOVER_OPEN_DELAY, POPOVER_CLOSE_DELAY)
++  }, () => {
++    // Layout can return the pointer to the face before the close grace expires.
++    // Explicit line and keyboard dismissal still use closeContextPanel directly.
++    if (openFace()?.matches(':hover')) return
++    closeContextPanel()
++  }, POPOVER_OPEN_DELAY, POPOVER_CLOSE_DELAY)
+ 
+   /** The hover preference gates both directions, as it does for the skin's other popovers. */
+   function hoverEnabled() {
+
+diff --git a/packages/client/src/shared/popover.ts b/packages/client/src/shared/popover.ts
+--- a/packages/client/src/shared/popover.ts
++++ b/packages/client/src/shared/popover.ts
+@@ -246,6 +246,10 @@ export function createHoverIntent(open: () => void, close: () => void, openDelay
+     }
+   }
+   function scheduleOpen() {
++    if (closeTimer) {
++      clearTimeout(closeTimer)
++      closeTimer = null
++    }
+     if (openTimer) clearTimeout(openTimer)
+     openTimer = setTimeout(() => {
+       openTimer = null

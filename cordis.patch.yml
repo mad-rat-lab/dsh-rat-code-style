@@ -1,0 +1,4 @@
+# Rat Code Style theme bundle patch: inserts its dsh.client row into the web roster.
+- insert:
+    - id: ui-skin-rat-code-style
+      name: 'dsh-rat-code-style'

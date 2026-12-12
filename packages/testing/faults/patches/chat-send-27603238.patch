@@ -1,0 +1,38 @@
+diff --git a/packages/client/src/features/chat-send/send-flight.ts b/packages/client/src/features/chat-send/send-flight.ts
+--- a/packages/client/src/features/chat-send/send-flight.ts
++++ b/packages/client/src/features/chat-send/send-flight.ts
+@@ -42,6 +42,8 @@ interface Flight {
+   rowHeight: number
+   /** When the stand-in first stood close enough to the row to end the wait early (arrived()). */
+   nearAt: number | null
++  /** When the flight's own animation ended, the start of the wait's hard ceiling (arrived()). */
++  endedAt: number | null
+   landedRow: HTMLElement | null
+   bubble: HTMLElement | null
+   /** This frame's layout reading, taken in the pass's read phase (D40). */
+@@ -226,7 +228,8 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
+       if (value.nearAt === null) value.nearAt = now
+       if (now - value.nearAt >= CHAT_ARRIVED_CEILING_MS) return true
+     }
+-    return false
++    const ended = value.endedAt
++    return ended !== null && performance.now() - ended >= CHAT_ARRIVED_CEILING_MS
+   }
+ 
+   /** Every stand-in this installer made and every row it hid: one per flight, and none left behind. */
+@@ -290,6 +293,7 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
+     // of the flight (D40).
+     const u = activeFlight.morph.progress()
+     activeFlight.morph.compact(u)
++    if (activeFlight.endedAt === null && u >= 1) activeFlight.endedAt = performance.now()
+     if (!activeFlight.landing) {
+       followTarget(activeFlight)
+       if (u >= 1 && arrived(activeFlight)) land()
+@@ -343,6 +347,7 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
+       rowTop: null,
+       rowHeight: 0,
+       nearAt: null,
++      endedAt: null,
+       landedRow: null,
+       bubble,
+       measure: null,

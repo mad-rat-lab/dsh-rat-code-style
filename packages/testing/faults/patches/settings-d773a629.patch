@@ -1,0 +1,15 @@
+diff --git a/packages/engine/src/settings-binding.ts b/packages/engine/src/settings-binding.ts
+--- a/packages/engine/src/settings-binding.ts
++++ b/packages/engine/src/settings-binding.ts
+@@ -75,7 +75,10 @@ export function createSettingsBinding(options: SettingsBindingOptions) {
+ 
+   /** The values to adopt: the form's own, with this page's unsettled writes over them. */
+   function withHeld(value: Record<string, unknown>) {
+-    return value
++    if (held.size === 0) return value
++    const out = { ...value }
++    for (const [name, entry] of held) out[name] = entry.value
++    return out
+   }
+ 
+   /** Hold one write's fields until it settles; @returns the hold to release. */

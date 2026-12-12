@@ -1,0 +1,90 @@
+/* The context meter the skin draws itself, in the host's own row: the host's
+   meter keeps the place it is rendered in and stops painting
+   ([data-dsh-claude-meter-hidden] below), and this ring stands where the row's
+   own flow puts it, after the seat box in the host's model slot
+   (packages/client/src/features/context-stats/meter-ring.ts). Its face is the
+   one the host's trigger drew: the ring and its reading both wear it. */
+
+body[data-dsh-claude-style] [data-dsh-claude-meter-ring] {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-width: 0;
+}
+/* The cell keeps the row's own air and paints nothing of its own: no plate
+   stands under the pointer and none while its panel is open. A filled plate
+   behind the drawn pie would read as a second surface on the line, the host's
+   own meter having no fill either, and the open panel is the open state's mark
+   already. */
+body[data-dsh-claude-style] [data-dsh-claude-meter-ring] > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  /* The row states 4px of its own padding at each end (features/composer/inline.css)
+     and the left control's word lands on that edge. A symmetric 8px here would
+     put the reading a second layer in from the right end and leave the line
+     looking short of one side, so the cell keeps the row's own 4px
+     on the left, where the reading stands, and states none on the right: the
+     reading and the ring's arc both stop on the row's own edge. */
+  padding: 1px 0 1px 4px;
+  border: none;
+  background: transparent;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+}
+body[data-dsh-claude-style] [data-dsh-claude-meter-ring] > button > svg {
+  flex: none;
+}
+body[data-dsh-claude-style] .dsh-claude-meter-ring-track {
+  fill: none;
+  stroke: var(--dsw-alias-border-l3);
+  stroke-width: 2px;
+}
+body[data-dsh-claude-style] .dsh-claude-meter-ring-fill {
+  fill: none;
+  stroke: var(--dsw-alias-label-tertiary);
+  stroke-width: 2px;
+  stroke-linecap: round;
+}
+/* Nothing taken yet: the round cap of an empty arc would still paint a dot. */
+body[data-dsh-claude-style] .dsh-claude-meter-ring-fill[data-empty] {
+  stroke: none;
+}
+
+/* Evaluated OKLCH ramp variables written by features/context-stats/context-ramp.ts:
+   graphic keeps the chosen ramp stop colour, ink guarantees >= 3.5:1 contrast. */
+body[data-dsh-claude-style] [data-dsh-claude-meter-ring][data-dsh-claude-ramp="context"] > button > span {
+  color: var(--dsh-claude-context-ink);
+}
+body[data-dsh-claude-style] [data-dsh-claude-meter-ring][data-dsh-claude-ramp="context"] circle[stroke-dasharray] {
+  stroke: var(--dsh-claude-context-graphic);
+}
+
+/* The percentage is the reader's own choice: hidden beside the face when the
+   Context display number row is off, on the skin's ring and on the host's meter
+   alike (the skin's ring replaces that meter while it stands). */
+body[data-dsh-claude-style][data-dsh-claude-context-numbers="off"] [data-dsh-claude-meter-ring] > button > span,
+body[data-dsh-claude-style][data-dsh-claude-context-numbers="off"] [data-dsh-claude-context-meter] button > span {
+  display: none;
+}
+
+/* The reading drawn as a pie (features/context-stats/context-meter-pie.ts): the
+   ring's cell stays the ring's, and the pie is the button's own background
+   image, so the drawn circle stands down while one is there. */
+body[data-dsh-claude-style] [data-dsh-claude-meter-ring][data-dsh-claude-meter-pie] > button > svg {
+  visibility: hidden;
+}
+
+/* The host's meter leaves the row without moving: it keeps the React parent it
+   was rendered in, and its trigger is still the button that opens the panel. */
+body[data-dsh-claude-style] [data-dsh-claude-context-meter][data-dsh-claude-meter-hidden] {
+  display: none;
+}
+
+/* A phone-width row is narrower than the reading's own room: the ring keeps the
+   arc that carries the occupancy and gives up the number beside it. */
+body[data-dsh-claude-style][data-dsh-claude-page-under-480] [data-dsh-claude-meter-ring] > button > span {
+  display: none;
+}

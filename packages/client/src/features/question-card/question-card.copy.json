@@ -1,0 +1,5 @@
+{
+  "questionCardTitle": { "zh": "重绘提问卡片", "en": "Question card restyle" },
+  "questionCardDesc": { "zh": "将模型提问卡片重绘为 Rat Lab 风格并置于对话末尾。", "en": "Restyle model question cards in Rat Lab style at the end of the conversation." },
+  "questionCustom": { "zh": "其他", "en": "Other" }
+}

@@ -1,0 +1,88 @@
+/* The canvases the Claude palette paints onto the host's own structure; under
+   "follow the host" none of them apply. While a wallpaper plugin shows one
+   (`data-we-wallpaper`) these canvases are not painted, and theme/wallpaper.css
+   lays its mask over the layer the plugin put under the shell. */
+body[data-dsh-claude-style][data-dsh-claude-palette="claude"]:not([data-ds-dark-theme]):not([data-we-wallpaper]) {
+  color: var(--dsw-alias-label-primary);
+  background-color: var(--dsh-claude-canvas);
+}
+
+/* Semantic reading tones and pie plate: ungated on palette so they stay legible
+   under "follow the host" too (features/context-stats/stats-ramp.ts,
+   context-meter-pie.ts). Light `html` canvases are generated from tokens.json
+   by scripts/build/theme-tokens.mjs. */
+body[data-dsh-claude-style] {
+  --dsh-claude-tone-red: #d5746a;
+  --dsh-claude-tone-red-orange: #d38469;
+  --dsh-claude-tone-orange: #cb936c;
+  --dsh-claude-tone-yellow: #c09f66;
+  --dsh-claude-tone-lime: #b0c988;
+  --dsh-claude-tone-green-light: #a2dda4;
+  --dsh-claude-tone-green: #6faf73;
+  --dsh-claude-pie-rest: rgba(250, 249, 245, 0.18);
+}
+
+body[data-dsh-claude-style]:not([data-ds-dark-theme]) {
+  --dsh-claude-tone-red: #af514d;
+  --dsh-claude-tone-red-orange: #af6045;
+  --dsh-claude-tone-orange: #af784e;
+  --dsh-claude-tone-yellow: #8b6d42;
+  --dsh-claude-tone-lime: #779756;
+  --dsh-claude-tone-green-light: #6da173;
+  --dsh-claude-tone-green: #46784e;
+  --dsh-claude-pie-rest: rgba(20, 20, 19, 0.14);
+}
+body[data-dsh-claude-style][data-dsh-claude-palette="claude"]:not([data-ds-dark-theme]):not([data-we-wallpaper]) #root {
+  background-color: var(--dsh-claude-canvas);
+}
+
+/* The light half of the skin's split between the sidebar and the conversation:
+   0.5px, one device pixel on a retina display (theme/chrome.css states the dark
+   half and the reason). */
+body[data-dsh-claude-style]:not([data-ds-dark-theme]) :is([data-pane="sidebar"], [data-dsh-claude-part~="sidebar-column"], .dshDesktopSidebarSurface) {
+  border-right: 0.5px solid var(--dsw-alias-border-l1);
+}
+
+body[data-dsh-claude-style][data-dsh-claude-palette="claude"]:not([data-ds-dark-theme]):not([data-we-wallpaper]) :is([data-pane="conversation"], [data-dsh-claude-part~="center-column"]) {
+  background: var(--dsh-claude-canvas);
+}
+
+/* The light half of the anchor ink in theme/chrome.css; both leave a host button
+   class (`_linkButton`) to the ink that class states for itself. */
+body[data-dsh-claude-style]:not([data-ds-dark-theme]) a:not([data-dsh-claude-part~="link-button"]) {
+  color: var(--dsw-alias-link);
+}
+
+body[data-dsh-claude-style]:not([data-ds-dark-theme]) a:not([data-dsh-claude-part~="link-button"]):hover {
+  color: var(--dsh-claude-link-hover);
+}
+
+body[data-dsh-claude-style]:not([data-ds-dark-theme]) button[data-dsh-claude-part~="composer-primary"],
+body[data-dsh-claude-style]:not([data-ds-dark-theme]) [data-slot="sidebar.settings"] > :is(button, [role="button"]) {
+  background: var(--dsw-alias-button-primary-fill);
+  color: var(--dsw-alias-label-primary-foreground, #faf9f5);
+}
+
+body[data-dsh-claude-style]:not([data-ds-dark-theme]) button[data-dsh-claude-part~="composer-primary"]:hover,
+body[data-dsh-claude-style]:not([data-ds-dark-theme]) [data-slot="sidebar.settings"] > :is(button, [role="button"]):hover {
+  background: var(--dsw-alias-button-primary-hover);
+}
+
+body[data-dsh-claude-style]:not([data-ds-dark-theme]) blockquote {
+  color: var(--dsw-alias-label-secondary);
+  border-left-color: var(--dsw-alias-label-caption);
+  background: rgba(20, 20, 19, 0.04);
+}
+
+body[data-dsh-claude-style]:not([data-ds-dark-theme]) pre {
+  border-color: var(--dsw-alias-border-l1);
+}
+
+
+body[data-dsh-claude-style]:not([data-ds-dark-theme]) ::-webkit-scrollbar-thumb {
+  background: var(--dsh-claude-scrollbar);
+}
+
+body[data-dsh-claude-style]:not([data-ds-dark-theme]) ::-webkit-scrollbar-thumb:hover {
+  background: var(--dsh-claude-scrollbar-hover);
+}

@@ -1,0 +1,22 @@
+diff --git a/packages/engine/src/parts-table.ts b/packages/engine/src/parts-table.ts
+--- a/packages/engine/src/parts-table.ts
++++ b/packages/engine/src/parts-table.ts
+@@ -165,7 +165,6 @@ export const CONVERSATION_PARTS: PartTable = {
+   card: 'composer-card-box',
+   workspaceLabel: 'workspace-chip-label',
+   clearButton: 'clear-button',
+-  navList: 'nav-list',
+ }
+ 
+ /** The right sidebar's docked panels. */
+@@ -221,6 +220,10 @@ export const PAGE_PARTS: PartTable = {
+   panel: 'panel',
+   overlay: 'overlay',
+   navIcon: 'nav-icon',
++  // The settings dialog's section rail, which the skin reads to mark its own
++  // tab. The dialog is an overlay outside the conversation's box, so this name
++  // is page-wide.
++  navList: 'nav-list',
+   mask: 'mask',
+   // The image preview's full-window root (ui-primitives' ImageLightbox): the
+   // dialog the reader faces is the backdrop itself, so this name keeps a

@@ -1,0 +1,216 @@
+/* @composer-gate */
+/* The actual toolbar, including the hero, owns its natural height. Compact
+   with no foreign right-hand control spends a shortage on the model label;
+   a conversation row with one spends it there too, wrapping only when the
+   measured recognition floor and the fixed controls no longer fit. Stacked
+   always takes the second line. */
+body[data-dsh-claude-style] [data-composer-card][data-composer-variant][data-dsh-claude-composer-layout] [data-dsh-claude-composer-toolbar] {
+  flex-wrap: wrap;
+  height: auto;
+  min-height: 28px;
+  max-height: none;
+  row-gap: 4px;
+}
+body[data-dsh-claude-style] [data-composer-card][data-composer-variant] [data-dsh-claude-composer-toolbar] > [data-dsh-claude-part~="tools"] {
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  height: auto;
+  max-width: 100%;
+}
+body[data-dsh-claude-style] [data-composer-card][data-composer-variant] [data-dsh-claude-composer-toolbar] > [data-dsh-claude-part~="trailing"] {
+  margin-inline-start: auto;
+  flex-shrink: 1;
+  flex-wrap: nowrap;
+  min-width: 0;
+  max-width: 100%;
+}
+/* A wrapping flex row places an item from its content width before shrinking
+   it. Starting the occupied trailing cluster at min-content lets a long model
+   name shorten on the first line; once its recognition floor and the fixed
+   controls no longer fit, the cluster wraps whole. */
+body[data-dsh-claude-style][data-dsh-claude-composer-active] [data-phase="active"] [data-composer-card][data-composer-variant]:is([data-dsh-claude-composer-layout="wide"], [data-dsh-claude-composer-layout="compact"])[data-dsh-claude-holds~="composer-right-filled"] [data-dsh-claude-composer-toolbar] > [data-dsh-claude-part~="trailing"] {
+  flex: 1 1 0;
+  min-width: var(--dsh-claude-composer-trailing-min, min-content);
+  max-width: fit-content;
+}
+/* The independent control keeps the width its own content asks for. The model
+   label is the shrinking item, so no quota or badge paints over a neighbour. */
+body[data-dsh-claude-style] [data-composer-card][data-composer-variant][data-dsh-claude-holds~="composer-right-filled"] [data-slot="conversation.input.right"] > :is(button, span, div, a):not([data-slot-item]),
+body[data-dsh-claude-style] [data-composer-card][data-composer-variant][data-dsh-claude-holds~="composer-right-filled"] [data-slot="conversation.input.right"] > [data-slot-item] > :is(button, span, div, a) {
+  flex-shrink: 0;
+}
+/* The right slot renders before the model slot, so a foreign control there
+   precedes the seat in the controls box, which keeps no column gap
+   (inline-bar.css). The seat takes the row's own 4px leading inset so the
+   control stands apart from the plate instead of touching it; the inset is part
+   of the measured cluster floor, so the wrapping decision still carries it. */
+body[data-dsh-claude-style] [data-composer-card][data-composer-variant][data-dsh-claude-holds~="composer-right-filled"] [data-dsh-claude-part~="trailing"] .dsh-claude-model-seat,
+body[data-dsh-claude-style] [data-composer-card][data-composer-variant][data-dsh-claude-holds~="composer-right-filled"] [data-dsh-claude-part~="trailing"] [data-slot="conversation.input.model"] > [data-dsh-claude-part~="host-root"] {
+  margin-inline-start: 4px;
+}
+/* The release tag stays beside the model's name in every layout: it is part of
+   the model's identity, and the name is what gives way when the row is short.
+   The tag keeps its own plate width, so shortening the name never hides or
+   clips it. */
+body[data-dsh-claude-style] [data-composer-card] .dsh-claude-model-btn > .dsh-claude-model-tag {
+  flex-shrink: 0;
+}
+body[data-dsh-claude-style] [data-composer-card][data-dsh-claude-composer-layout="stacked"] [data-dsh-claude-composer-toolbar] > [data-dsh-claude-part~="trailing"] {
+  flex: 1 0 100%;
+  width: 100%;
+}
+
+body[data-dsh-claude-style] [data-dsh-claude-composer-toolbar] > [data-dsh-claude-part~="trailing"] > [data-slot="conversation.input.model"] {
+  min-width: 0;
+}
+/* SlotOutlet anchors use display:contents. Group their effective children in
+   the real controls box, not the zero-width anchor. Do not set display here:
+   the host hides this group while an expanded activity owns the toolbar. */
+body[data-dsh-claude-style] [data-composer-card][data-composer-variant] [data-dsh-claude-composer-toolbar] [data-dsh-claude-part~="composer-controls"] {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+/* The seat takes its intrinsic width, then shares any shortage with its
+   fixed-width siblings. Compact with an empty right slot takes it from the label. */
+body[data-dsh-claude-style] [data-composer-card][data-composer-variant] [data-dsh-claude-composer-toolbar] .dsh-claude-model-seat {
+  width: auto;
+  flex-shrink: 1;
+  flex-wrap: wrap;
+  max-width: 100%;
+  height: auto;
+  min-height: var(--dsh-claude-footer-control-height);
+  row-gap: 4px;
+}
+body[data-dsh-claude-style] [data-composer-card][data-composer-variant][data-dsh-claude-composer-layout="compact"]:not([data-dsh-claude-holds~="composer-right-filled"]) [data-dsh-claude-composer-toolbar],
+body[data-dsh-claude-style] [data-composer-card][data-composer-variant][data-dsh-claude-composer-layout="compact"]:not([data-dsh-claude-holds~="composer-right-filled"]) [data-dsh-claude-composer-toolbar] [data-dsh-claude-part~="composer-controls"],
+body[data-dsh-claude-style] [data-composer-card][data-composer-variant][data-dsh-claude-composer-layout="compact"]:not([data-dsh-claude-holds~="composer-right-filled"]) [data-dsh-claude-composer-toolbar] .dsh-claude-model-seat {
+  flex-wrap: nowrap;
+}
+body[data-dsh-claude-style] [data-composer-card][data-composer-variant][data-dsh-claude-composer-layout="stacked"] [data-dsh-claude-composer-toolbar],
+body[data-dsh-claude-style] [data-composer-card][data-composer-variant][data-dsh-claude-composer-layout="stacked"] [data-dsh-claude-composer-toolbar] [data-dsh-claude-part~="composer-controls"],
+body[data-dsh-claude-style] [data-composer-card][data-composer-variant][data-dsh-claude-composer-layout="stacked"] [data-dsh-claude-composer-toolbar] .dsh-claude-model-seat {
+  flex-wrap: wrap;
+}
+body[data-dsh-claude-style] [data-composer-card][data-composer-variant] [data-dsh-claude-composer-toolbar] .dsh-claude-model-seat > .dsh-claude-model-seat-model {
+  max-width: 100%;
+}
+/* The conversation keeps a ten-character recognition floor; the hero rules
+   below release it so a long home model name can take the remaining room. */
+body[data-dsh-claude-style] [data-composer-card]:is([data-dsh-claude-composer-layout="compact"], [data-dsh-claude-composer-layout="stacked"]) [data-dsh-claude-composer-toolbar] [data-dsh-claude-part~="trailing"] .dsh-claude-model-seat > .dsh-claude-model-seat-model {
+  min-width: calc(10ch + 8px);
+}
+body[data-dsh-claude-style] [data-composer-card]:is([data-dsh-claude-composer-layout="compact"], [data-dsh-claude-composer-layout="stacked"]) [data-dsh-claude-composer-toolbar] .dsh-claude-model-btn-label,
+body[data-dsh-claude-style] [data-composer-card]:is([data-dsh-claude-composer-layout="compact"], [data-dsh-claude-composer-layout="stacked"]) [data-dsh-claude-composer-toolbar] [data-slot="conversation.input.model"] > [data-dsh-claude-part~="host-root"] > [data-dsh-claude-part~="trigger"] [data-dsh-claude-part~="trigger-label"] {
+  min-width: 10ch;
+}
+/* The new-conversation card reads as one control line at every width it has
+   above the stacked floor: the reader meets the page's first field, not a
+   stack of three rows. A name too long for the room gives way through the
+   label's own ellipsis (inline-bar.css), so the permission segments and the
+   right-hand controls keep their places on the line. The stacked layout below
+   its floor keeps the second line it was drawn for. */
+body[data-dsh-claude-style] [data-dsh-claude-part~="composer-hero"] [data-composer-card]:is([data-dsh-claude-composer-layout="wide"], [data-dsh-claude-composer-layout="compact"]) [data-dsh-claude-composer-toolbar],
+body[data-dsh-claude-style] [data-dsh-claude-part~="composer-hero"] [data-composer-card]:is([data-dsh-claude-composer-layout="wide"], [data-dsh-claude-composer-layout="compact"]) [data-dsh-claude-composer-toolbar] [data-dsh-claude-part~="composer-controls"],
+body[data-dsh-claude-style] [data-dsh-claude-part~="composer-hero"] [data-composer-card]:is([data-dsh-claude-composer-layout="wide"], [data-dsh-claude-composer-layout="compact"]) [data-dsh-claude-composer-toolbar] .dsh-claude-model-seat {
+  flex-wrap: nowrap;
+}
+body[data-dsh-claude-style] [data-dsh-claude-part~="composer-hero"] [data-composer-card]:is([data-dsh-claude-composer-layout="wide"], [data-dsh-claude-composer-layout="compact"]) [data-dsh-claude-composer-toolbar] .dsh-claude-model-seat > .dsh-claude-model-seat-model,
+body[data-dsh-claude-style] [data-dsh-claude-part~="composer-hero"] [data-composer-card]:is([data-dsh-claude-composer-layout="wide"], [data-dsh-claude-composer-layout="compact"]) [data-dsh-claude-composer-toolbar] .dsh-claude-model-btn-label,
+body[data-dsh-claude-style] [data-dsh-claude-part~="composer-hero"] [data-composer-card]:is([data-dsh-claude-composer-layout="wide"], [data-dsh-claude-composer-layout="compact"]) [data-dsh-claude-composer-toolbar] [data-slot="conversation.input.model"] > [data-dsh-claude-part~="host-root"] > [data-dsh-claude-part~="trigger"] [data-dsh-claude-part~="trigger-label"] {
+  min-width: 0;
+}
+/* Below the one-line floor the card takes its second line, and only its
+   second: the trailing controls and the seat stay on that line together, with
+   the model's name ending in its ellipsis rather than pushing the send button
+   onto a third row. */
+body[data-dsh-claude-style] [data-dsh-claude-part~="composer-hero"] [data-composer-card][data-dsh-claude-composer-layout="stacked"] [data-dsh-claude-composer-toolbar] > [data-dsh-claude-part~="trailing"],
+body[data-dsh-claude-style] [data-dsh-claude-part~="composer-hero"] [data-composer-card][data-dsh-claude-composer-layout="stacked"] [data-dsh-claude-composer-toolbar] [data-dsh-claude-part~="composer-controls"],
+body[data-dsh-claude-style] [data-dsh-claude-part~="composer-hero"] [data-composer-card][data-dsh-claude-composer-layout="stacked"] [data-dsh-claude-composer-toolbar] .dsh-claude-model-seat {
+  flex-wrap: nowrap;
+}
+body[data-dsh-claude-style] [data-dsh-claude-part~="composer-hero"] [data-composer-card][data-dsh-claude-composer-layout="stacked"] [data-dsh-claude-composer-toolbar] .dsh-claude-model-seat > .dsh-claude-model-seat-model,
+body[data-dsh-claude-style] [data-dsh-claude-part~="composer-hero"] [data-composer-card][data-dsh-claude-composer-layout="stacked"] [data-dsh-claude-composer-toolbar] .dsh-claude-model-btn-label,
+body[data-dsh-claude-style] [data-dsh-claude-part~="composer-hero"] [data-composer-card][data-dsh-claude-composer-layout="stacked"] [data-dsh-claude-composer-toolbar] [data-slot="conversation.input.model"] > [data-dsh-claude-part~="host-root"] > [data-dsh-claude-part~="trigger"] [data-dsh-claude-part~="trigger-label"] {
+  min-width: 0;
+}
+/* The right-hand cluster keeps every fixed control at its own width and
+   spends a shortage on the model name; the permission segments give way the
+   same way, so a narrow row shortens text instead of overlapping controls. */
+body[data-dsh-claude-style] [data-dsh-claude-composer-toolbar] :is(.dsh-claude-model-tag, .dsh-claude-model-seat-effort, .dsh-claude-effort-btn, [data-dsh-claude-part~="composer-activity"], [data-dsh-claude-part~="composer-primary"], [data-dsh-claude-part~="trailing"] > button, button:has(.dsh-claude-meter-ring-value), span:has(> button .dsh-claude-meter-ring-value)) {
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+}
+/* The cluster's leading seat takes the line, and the controls after it stand
+   at the right edge, including on the second row a narrow hero takes. */
+body[data-dsh-claude-style] [data-dsh-claude-composer-toolbar] [data-dsh-claude-part~="trailing"] > :nth-child(2) {
+  margin-inline-start: auto;
+}
+/* The new-conversation card keeps its right-hand cluster on one line while the
+   page has room for it; below the page mark the cluster takes the second line
+   intact, so the name, the effort control and the voice and send buttons keep
+   their places instead of sharing one squeezed row. */
+body[data-dsh-claude-style][data-dsh-claude-page-under-600] [data-dsh-claude-part~="composer-hero"] [data-composer-card][data-composer-variant] [data-dsh-claude-composer-toolbar] {
+  flex-wrap: wrap;
+}
+body[data-dsh-claude-style][data-dsh-claude-page-under-600] [data-dsh-claude-part~="composer-hero"] [data-composer-card][data-composer-variant] [data-dsh-claude-composer-toolbar] > [data-dsh-claude-part~="trailing"] {
+  flex: 1 0 100%;
+}
+/* The conversation row stays single through wide and compact. With no foreign
+   right-hand control it never wraps; with one, the min-content rules above keep
+   it single until the model's recognition floor, then let the cluster wrap. */
+body[data-dsh-claude-style][data-dsh-claude-composer-active] [data-phase="active"] [data-composer-card][data-composer-variant]:is([data-dsh-claude-composer-layout="wide"], [data-dsh-claude-composer-layout="compact"]):not([data-dsh-claude-holds~="composer-right-filled"]) [data-dsh-claude-composer-toolbar] {
+  flex-wrap: nowrap;
+}
+body[data-dsh-claude-style] [data-phase="active"] [data-composer-card][data-composer-variant] [data-dsh-claude-composer-toolbar] > [data-dsh-claude-part~="tools"] {
+  flex-shrink: 1;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+body[data-dsh-claude-style] [data-phase="active"] [data-composer-card][data-composer-variant] [data-dsh-claude-composer-toolbar] [data-dsh-claude-part~="modes"] {
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+body[data-dsh-claude-style] [data-phase="active"] [data-composer-card][data-composer-variant] [data-dsh-claude-composer-toolbar] [data-dsh-claude-part~="modes"] button {
+  /* The permissions' own 132px cap stays; inside a modes box the row already
+     shrank, the button is only as wide as that box, so a long tier name ends in
+     its ellipsis instead of being clipped by the box. */
+  max-width: min(132px, 100%);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body[data-dsh-claude-style] [data-phase="active"] [data-composer-card][data-composer-variant] [data-dsh-claude-composer-toolbar] [data-dsh-claude-part~="composer-controls"],
+body[data-dsh-claude-style] [data-phase="active"] [data-composer-card][data-composer-variant] [data-dsh-claude-composer-toolbar] .dsh-claude-model-seat {
+  flex-wrap: nowrap;
+}
+body[data-dsh-claude-style] [data-phase="active"] [data-composer-card][data-composer-variant] [data-dsh-claude-composer-toolbar] .dsh-claude-model-seat > .dsh-claude-model-seat-model,
+body[data-dsh-claude-style] [data-phase="active"] [data-composer-card][data-composer-variant] [data-dsh-claude-composer-toolbar] .dsh-claude-model-btn-label,
+body[data-dsh-claude-style] [data-phase="active"] [data-composer-card][data-composer-variant] [data-dsh-claude-composer-toolbar] [data-slot="conversation.input.model"] > [data-dsh-claude-part~="host-root"] > [data-dsh-claude-part~="trigger"] [data-dsh-claude-part~="trigger-label"] {
+  min-width: 0;
+}
+/* With an independent control in the cluster, the name takes its natural width
+   while the row has room and may ellipsize to its recognition floor, never to
+   zero. The measured cluster floor makes the wrapping decision before the name
+   grows; clipping its box keeps that floor stable in Chromium and Firefox. */
+body[data-dsh-claude-style] [data-phase="active"] [data-composer-card][data-composer-variant]:is([data-dsh-claude-composer-layout="wide"], [data-dsh-claude-composer-layout="compact"])[data-dsh-claude-holds~="composer-right-filled"] [data-dsh-claude-composer-toolbar] [data-dsh-claude-part~="composer-controls"],
+body[data-dsh-claude-style] [data-phase="active"] [data-composer-card][data-composer-variant]:is([data-dsh-claude-composer-layout="wide"], [data-dsh-claude-composer-layout="compact"])[data-dsh-claude-holds~="composer-right-filled"] [data-dsh-claude-composer-toolbar] .dsh-claude-model-seat {
+  flex: 1 1 0;
+  min-width: 0;
+}
+body[data-dsh-claude-style] [data-phase="active"] [data-composer-card][data-composer-variant]:is([data-dsh-claude-composer-layout="wide"], [data-dsh-claude-composer-layout="compact"])[data-dsh-claude-holds~="composer-right-filled"] [data-dsh-claude-composer-toolbar] .dsh-claude-model-seat > .dsh-claude-model-seat-model {
+  flex: 1 1 0;
+  min-width: calc(10ch + 8px);
+  overflow: hidden;
+}
+body[data-dsh-claude-style] [data-phase="active"] [data-composer-card][data-composer-variant]:is([data-dsh-claude-composer-layout="wide"], [data-dsh-claude-composer-layout="compact"])[data-dsh-claude-holds~="composer-right-filled"] [data-dsh-claude-composer-toolbar] .dsh-claude-model-btn-label,
+body[data-dsh-claude-style] [data-phase="active"] [data-composer-card][data-composer-variant]:is([data-dsh-claude-composer-layout="wide"], [data-dsh-claude-composer-layout="compact"])[data-dsh-claude-holds~="composer-right-filled"] [data-dsh-claude-composer-toolbar] [data-slot="conversation.input.model"] > [data-dsh-claude-part~="host-root"] > [data-dsh-claude-part~="trigger"] [data-dsh-claude-part~="trigger-label"] {
+  min-width: 10ch;
+}
+/* The native width handle can overflow the outer phase frame without adding
+   visible content. Keep that frame from becoming a second scroll container;
+   the inner transcript retains its own native scrolling and sticky seat. */
+body[data-dsh-claude-style] [data-dsh-claude-composer-frame][data-phase="active"] {
+  overflow: clip;
+}
